@@ -9,7 +9,7 @@
 #import "AccountsWindow.h"
 #import "Account.h"
 
-@interface TransactionsWindow : NSWindowController {
+@interface TransactionsWindow : NSWindowController <NSTableViewDataSource> {
 	IBOutlet NSTableView *tableView;
 	IBOutlet NSScrollView *scrollview;
 	IBOutlet NSWindow *transactionWindow;
@@ -55,8 +55,8 @@
 - (BOOL) tableView:(NSTableView *)aTableView shouldEditTableColumn:(NSTableColumn *)aTableColumn row:(NSInteger)rowIndex;
 
 // tableView protocols
-- (int)numberOfRowsInTableView:(NSTableView *)aTableView;
-- (id)tableView:(NSTableView *)aTableView objectValueForTableColumn:(NSTableColumn *)aTableColumn row:(int)rowIndex;
+- (NSInteger)numberOfRowsInTableView:(NSTableView *)aTableView;
+- (id)tableView:(NSTableView *)aTableView objectValueForTableColumn:(NSTableColumn *)aTableColumn row:(NSInteger)rowIndex;
 - (void)tableViewSelectionDidChange:(NSNotification *)aNotification;
 
 // item validation protocols

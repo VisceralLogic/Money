@@ -32,7 +32,7 @@
 }
 
 - (NSView *) printView{
-	return [[[webView mainFrame] frameView] documentView];
+	return webView;
 }
 
 - (void) changeDateType:(id)sender{
@@ -108,7 +108,7 @@
 	NSString *htmlTable = [Transaction htmlTable:transactions];
 	
 	[reportWindow makeKeyAndOrderFront:self];
-	[[webView mainFrame] loadHTMLString:[total stringByAppendingString:htmlTable] baseURL:[NSURL fileURLWithPath:@"/"]];
+	[webView loadHTMLString:[total stringByAppendingString:htmlTable] baseURL:[NSURL fileURLWithPath:@"/"]];
 }
 
 - (int)numberOfRowsInTableView:(NSTableView *)aTableView{

@@ -30,6 +30,10 @@ NSString *formatDate(NSDate *date){
 	[df setTimeStyle:NSDateFormatterNoStyle];
 }
 
++ (BOOL)autosavesInPlace{
+	return YES;
+}
+
 - (id)init{
     self = [super init];
     
@@ -88,7 +92,7 @@ NSString *formatDate(NSDate *date){
 			[dict setObject:[NSNumber numberWithBool:[account include]] forKey:@"Include"];
 		}
 		
-		return [NSPropertyListSerialization dataFromPropertyList:pList format:NSPropertyListXMLFormat_v1_0 errorDescription:nil];
+		return [NSPropertyListSerialization dataWithPropertyList:pList format:NSPropertyListXMLFormat_v1_0 options:0 error:NULL];
 	}
 	
     if ( outError != NULL ) {
@@ -124,7 +128,7 @@ NSString *formatDate(NSDate *date){
 		}
 		[categories sortUsingSelector:@selector(compare:)];	
 	} else if( [typeName isEqualToString:@"Money File"] ){
-		NSMutableDictionary *pList = [NSPropertyListSerialization propertyListFromData:data mutabilityOption:0 format:NULL errorDescription:NULL];
+		NSDictionary *pList = [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable format:NULL error:NULL];
 		
 		NSDictionary *data = [pList objectForKey:@"Accounts"];
 		NSArray *array = [data allKeys];
@@ -240,12 +244,18 @@ NSString *formatDate(NSDate *date){
 - (void) deleteAccount:(NSUInteger)row{
 	NSArray *array = [self visibleAccounts];
 	NSString *name = [array objectAtIndex:row];
-	NSAlert *alert = [NSAlert alertWithMessageText:@"Delete Account?" defaultButton:@"Delete" alternateButton:@"Cancel" otherButton:nil informativeTextWithFormat:[NSString stringWithFormat:@"Do you want to delete the account: %@?", name]];
-	[alert beginSheetModalForWindow:[accountWindow window] modalDelegate:self didEndSelector:@selector(deleteAlertDidEnd:returnCode:contextInfo:) contextInfo:name];
+	NSAlert *alert = [[[NSAlert alloc] init] autorelease];
+	[alert setMessageText:@"Delete Account?"];
+	[alert setInformativeText:[NSString stringWithFormat:@"Do you want to delete the account: %@?", name]];
+	[alert addButtonWithTitle:@"Delete"];
+	[alert addButtonWithTitle:@"Cancel"];
+	[alert beginSheetModalForWindow:[accountWindow window] completionHandler:^(NSModalResponse returnCode){
+		[self deleteAlertDidEnd:alert returnCode:returnCode contextInfo:(void *)name];
+	}];
 }
 
 - (void) deleteAlertDidEnd:(NSAlert *)alert returnCode:(NSInteger)returnCode contextInfo:(void *)contextInfo{
-	if( returnCode != NSAlertDefaultReturn )
+	if( returnCode != NSAlertFirstButtonReturn )
 		return;
 
 	[accounts removeObjectForKey:(NSString*)contextInfo];
@@ -549,9 +559,9 @@ NSString *formatDate(NSDate *date){
 
 - (int)numberOfRowsInTableView:(NSTableView *)aTableView{
 	if( showHidden )
-		return [accounts count];
+		return (int)[accounts count];
 	
-	return [[self visibleAccounts] count];
+	return (int)[[self visibleAccounts] count];
 }
 
 - (id)tableView:(NSTableView *)aTableView objectValueForTableColumn:(NSTableColumn *)aTableColumn row:(int)rowIndex{

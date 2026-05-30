@@ -358,11 +358,14 @@ DQ
                 <rect key="frame" x="0.0" y="0.0" width="683" height="656"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <webView id="99">
+                    <wkWebView id="99">
                         <rect key="frame" x="0.0" y="0.0" width="683" height="656"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <webPreferences key="preferences" defaultFontSize="12" defaultFixedFontSize="12"/>
-                    </webView>
+                        <wkWebViewConfiguration key="configuration">
+                            <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" none="YES"/>
+                            <wkPreferences key="preferences"/>
+                        </wkWebViewConfiguration>
+                    </wkWebView>
                 </subviews>
             </view>
         </window>

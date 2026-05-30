@@ -17,7 +17,8 @@
 
 - (void) applicationDidFinishLaunching:(NSNotification *)aNotification{
 	NSArray *recentDocuments = [[NSDocumentController sharedDocumentController] recentDocumentURLs];
-	[[NSDocumentController sharedDocumentController] openDocumentWithContentsOfURL:[recentDocuments objectAtIndex:0] display:YES error:nil];
+    if( [recentDocuments count] > 0 )
+        [[NSDocumentController sharedDocumentController] openDocumentWithContentsOfURL:[recentDocuments objectAtIndex:0] display:YES completionHandler:^(NSDocument *document, BOOL documentWasAlreadyOpen, NSError *error) {}];
 }
 
 - (IBAction) newTransaction:(id)sender{

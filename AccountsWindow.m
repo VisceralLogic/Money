@@ -8,6 +8,7 @@
 
 #import "AccountsWindow.h"
 #import "AccountDocument.h"
+#import "MainApplication.h"
 
 @implementation AccountsWindow
 

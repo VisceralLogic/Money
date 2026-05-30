@@ -23,7 +23,7 @@
 	IBOutlet NSButtonCell *noCleared;
 	
 	IBOutlet NSWindow *reportWindow;
-	IBOutlet WebView *webView;
+	IBOutlet WKWebView *webView;
 }
 
 - (IBAction) changeDateType:(id)sender;

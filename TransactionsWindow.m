@@ -9,6 +9,20 @@
 #import "TransactionsWindow.h"
 #import "AccountDocument.h"
 
+@interface SolidHeaderCell : NSTableHeaderCell
+@end
+
+@implementation SolidHeaderCell
+- (void)drawWithFrame:(NSRect)cellFrame inView:(NSView *)controlView{
+	[[NSColor windowBackgroundColor] setFill];
+	NSRectFill(cellFrame);
+	[[NSColor gridColor] setFill];
+	NSRectFill(NSMakeRect(NSMaxX(cellFrame) - 1, cellFrame.origin.y + 3, 1, cellFrame.size.height - 6));
+	NSRectFill(NSMakeRect(cellFrame.origin.x, NSMaxY(cellFrame) - 1, cellFrame.size.width, 1));
+	[self drawInteriorWithFrame:NSInsetRect(cellFrame, 4, 0) inView:controlView];
+}
+@end
+
 @implementation TransactionsWindow
 
 - (id) init {
@@ -25,6 +39,19 @@
 	[tableView setDoubleAction:@selector(doubleClick:)];
 	[cat setDataSource:[self document]];
 	[self refresh];
+
+	NSTableHeaderView *headerView = [tableView headerView];
+	[headerView setWantsLayer:YES];
+	[[headerView layer] setBackgroundColor:[[NSColor windowBackgroundColor] CGColor]];
+	for( NSTableColumn *column in [tableView tableColumns] ){
+		NSTableHeaderCell *oldCell = [column headerCell];
+		SolidHeaderCell *newCell = [[[SolidHeaderCell alloc] initTextCell:[oldCell stringValue]] autorelease];
+		[newCell setAlignment:[oldCell alignment]];
+		[newCell setFont:[oldCell font]];
+		[newCell setTextColor:[NSColor controlTextColor]];
+		[column setHeaderCell:newCell];
+	}
+	[headerView setNeedsDisplay:YES];
 	
 	// scroll to bottom of window
 	NSPoint newScrollOrigin;
@@ -141,11 +168,11 @@
 	return tableView;
 }
 
-- (int)numberOfRowsInTableView:(NSTableView *)aTableView{
-	return (int)[[account transactions] count];
+- (NSInteger)numberOfRowsInTableView:(NSTableView *)aTableView{
+	return [[account transactions] count];
 }
 
-- (id)tableView:(NSTableView *)aTableView objectValueForTableColumn:(NSTableColumn *)aTableColumn row:(int)rowIndex{
+- (id)tableView:(NSTableView *)aTableView objectValueForTableColumn:(NSTableColumn *)aTableColumn row:(NSInteger)rowIndex{
 	Transaction *t = [[account transactions] objectAtIndex:rowIndex];
 	NSString *field = [aTableColumn identifier];
 	if( [field isEqualToString:@"date"] )
