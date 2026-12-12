@@ -353,14 +353,70 @@ NSString *formatDate(NSDate *date){
 }
 
 - (void) report{
-	if( !reportWindow ){
+	if( !reportWindow )
 		reportWindow = [[ReportWindow alloc] init];
+	// closing the window detaches it from the document, so re-attach when reopening
+	if( ![[self windowControllers] containsObject:reportWindow] )
 		[self addWindowController:reportWindow];
-		[reportWindow showWindow:self];	
-	} else {
-		[reportWindow showWindow:self];
-		[reportWindow refresh];
+	[reportWindow showWindow:self];
+	[reportWindow refresh];
+}
+
+- (void) netWorthGraph{
+	if( !netWorthWindow )
+		netWorthWindow = [[NetWorthWindow alloc] init];
+	// closing the window detaches it from the document, so re-attach when reopening
+	if( ![[self windowControllers] containsObject:netWorthWindow] )
+		[self addWindowController:netWorthWindow];
+	[netWorthWindow refresh];
+	[netWorthWindow showWindow:self];
+}
+
+- (NSArray *) netWorthHistory{
+	NSMutableArray *all = [NSMutableArray array];
+	for( Account *account in [accounts allValues] ){
+		if( [account include] )
+			[all addObjectsFromArray:[account transactions]];
 	}
+	NSSortDescriptor *sort = [[[NSSortDescriptor alloc] initWithKey:@"date" ascending:YES] autorelease];
+	[all sortUsingDescriptors:[NSArray arrayWithObject:sort]];
+	
+	NSCalendar *calendar = [NSCalendar currentCalendar];
+	NSMutableArray *points = [NSMutableArray array];
+	long long cents = 0;
+	NSInteger count = 0;
+	NSUInteger i;
+	for( i = 0; i < [all count]; i++ ){
+		Transaction *t = [all objectAtIndex:i];
+		cents += t->cents;
+		count++;
+		// collapse all transactions on the same day into a single point
+		if( i + 1 < [all count] && [calendar isDate:((Transaction*)[all objectAtIndex:i+1])->date inSameDayAsDate:t->date] )
+			continue;
+		[points addObject:@{ @"date": [calendar startOfDayForDate:t->date], @"cents": @(cents), @"count": @(count) }];
+		count = 0;
+	}
+	return points;
+}
+
+- (NSArray *) netWorthTransactionsOnDate:(NSDate *)date{
+	NSCalendar *calendar = [NSCalendar currentCalendar];
+	NSMutableArray *results = [NSMutableArray array];
+	for( Account *account in [accounts allValues] ){
+		if( ![account include] )
+			continue;
+		for( Transaction *t in [account transactions] ){
+			if( [calendar isDate:t->date inSameDayAsDate:date] )
+				[results addObject:t];
+		}
+	}
+	[results sortUsingComparator:^NSComparisonResult(Transaction *a, Transaction *b){
+		NSComparisonResult order = [a->account localizedCaseInsensitiveCompare:b->account];
+		if( order == NSOrderedSame )
+			order = [a->payee localizedCaseInsensitiveCompare:b->payee];
+		return order;
+	}];
+	return results;
 }
 
 #pragma mark Category Combo Box
@@ -601,6 +657,9 @@ NSString *formatDate(NSDate *date){
 	}
 	
 	[total setStringValue:format(cents)];
+	
+	// keep the net worth graph in sync with any changes
+	[netWorthWindow refresh];
 }
 
 - (void) printDocument:(id)sender{

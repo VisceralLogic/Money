@@ -21,6 +21,7 @@
 - (IBAction) toggleHiddenAccounts:(id)sender;
 
 - (IBAction) report:(id)sender;
+- (IBAction) netWorthGraph:(id)sender;
 
 - (BOOL) applicationShouldOpenUntitledFile:(NSApplication *)sender;
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification;

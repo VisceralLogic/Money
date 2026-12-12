@@ -11,6 +11,7 @@
 #import "TransactionsWindow.h"
 #import "Account.h"
 #import "ReportWindow.h"
+#import "NetWorthWindow.h"
 
 
 @interface AccountDocument : NSDocument
@@ -26,6 +27,8 @@
 	AccountsWindow *accountWindow;
 	
 	ReportWindow *reportWindow;
+	
+	NetWorthWindow *netWorthWindow;
 	
 	bool showHidden;
 }
@@ -66,6 +69,19 @@
 								  isCleared:(int)cleared;
 
 - (void) report;
+
+- (void) netWorthGraph;
+
+/*
+ * Net worth over time across all accounts marked "include".
+ * Returns NSArray<NSDictionary> sorted by date, one entry per day with transactions,
+ * with keys @"date" (NSDate, start of day), @"cents" (NSNumber, running total after that day)
+ * and @"count" (NSNumber, number of transactions that day).
+ */
+- (NSArray *) netWorthHistory;
+
+// Transactions in "include" accounts on the same calendar day as date, sorted by account then payee.
+- (NSArray *) netWorthTransactionsOnDate:(NSDate *)date;
 
 // AccountsWindow table view protocols
 - (int)numberOfRowsInTableView:(NSTableView *)aTableView;

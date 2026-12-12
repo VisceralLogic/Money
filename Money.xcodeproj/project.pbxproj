@@ -21,6 +21,7 @@
 		DA7BAEDC169387AB00C13C8C /* Icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = DA7BAEDB169387AB00C13C8C /* Icon.icns */; };
 		DA7BAFC81694AD8A00C13C8C /* Account.m in Sources */ = {isa = PBXBuildFile; fileRef = DA7BAFC71694AD8A00C13C8C /* Account.m */; };
 		DA97FFA2168185DD0091B589 /* Transaction.m in Sources */ = {isa = PBXBuildFile; fileRef = DA97FFA1168185DD0091B589 /* Transaction.m */; };
+		DAEEE43B30CDFF8B00CB45AA /* NetWorthWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = DAEEE43A30CDFF8B00CB45AA /* NetWorthWindow.m */; };
 		DAF2D9BF16AB1691006FFB6C /* ReportWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = DAF2D9BE16AB1691006FFB6C /* ReportWindow.m */; };
 		DAF2D9C116AB1706006FFB6C /* ReportWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = DAF2D9C016AB1706006FFB6C /* ReportWindow.xib */; };
 		DAF2DAE316AB5372006FFB6C /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DAF2DAE216AB5372006FFB6C /* WebKit.framework */; };
@@ -53,6 +54,8 @@
 		DAB7FE962366A527008F64F3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
 		DAB7FE972366A533008F64F3 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = en; path = en.lproj/Credits.rtf; sourceTree = "<group>"; };
 		DAB7FE982366A534008F64F3 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		DAEEE43930CDFF5100CB45AA /* NetWorthWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NetWorthWindow.h; sourceTree = "<group>"; };
+		DAEEE43A30CDFF8B00CB45AA /* NetWorthWindow.m */ = {isa = PBXFileReference; path = NetWorthWindow.m; sourceTree = "<group>"; };
 		DAF2D9BD16AB1691006FFB6C /* ReportWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReportWindow.h; sourceTree = "<group>"; };
 		DAF2D9BE16AB1691006FFB6C /* ReportWindow.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReportWindow.m; sourceTree = "<group>"; };
 		DAF2D9C016AB1706006FFB6C /* ReportWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReportWindow.xib; sourceTree = "<group>"; };
@@ -128,6 +131,8 @@
 				DA7BAFC71694AD8A00C13C8C /* Account.m */,
 				DAF2D9BD16AB1691006FFB6C /* ReportWindow.h */,
 				DAF2D9BE16AB1691006FFB6C /* ReportWindow.m */,
+				DAEEE43930CDFF5100CB45AA /* NetWorthWindow.h */,
+				DAEEE43A30CDFF8B00CB45AA /* NetWorthWindow.m */,
 			);
 			name = Classes;
 			sourceTree = "<group>";
@@ -233,6 +238,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DAEEE43B30CDFF8B00CB45AA /* NetWorthWindow.m in Sources */,
 				8D15AC310486D014006FF6A4 /* AccountDocument.m in Sources */,
 				8D15AC320486D014006FF6A4 /* main.m in Sources */,
 				DA97FFA2168185DD0091B589 /* Transaction.m in Sources */,

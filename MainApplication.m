@@ -7,6 +7,7 @@
 //
 
 #import "MainApplication.h"
+#import "AccountDocument.h"
 
 @implementation MainApplication
 
@@ -53,8 +54,14 @@
 	[[[[[NSApplication sharedApplication] keyWindow] windowController] document] report];
 }
 
+- (IBAction) netWorthGraph:(id)sender{
+	[(AccountDocument *)[[[[NSApplication sharedApplication] keyWindow] windowController] document] netWorthGraph];
+}
+
 - (BOOL)validateMenuItem:(NSMenuItem *)menuItem{
 	if( [[menuItem title] isEqualToString:@"Report"] )
+		return YES;
+	if( [[menuItem title] isEqualToString:@"Net Worth Graph"] )
 		return YES;
 	
 	return [[[[NSApplication sharedApplication] keyWindow] windowController] validateMenuItem:menuItem];

@@ -18,6 +18,10 @@
 }
 
 - (void) awakeFromNib{
+	// both windows are reused after being closed, so they must not be freed on close
+	[[self window] setReleasedWhenClosed:NO];
+	[reportWindow setReleasedWhenClosed:NO];
+	
 	[beginDate setDateValue:[NSDate date]];
 	[endDate setDateValue:[NSDate date]];
 }

@@ -390,6 +390,12 @@ CA
                                     <action selector="report:" target="533" id="566"/>
                                 </connections>
                             </menuItem>
+                            <menuItem title="Net Worth Graph" id="NWG-mi-001">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="netWorthGraph:" target="533" id="NWG-ac-001"/>
+                                </connections>
+                            </menuItem>
                         </items>
                     </menu>
                 </menuItem>
