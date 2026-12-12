@@ -49,10 +49,42 @@
 		[newCell setAlignment:[oldCell alignment]];
 		[newCell setFont:[oldCell font]];
 		[newCell setTextColor:[NSColor controlTextColor]];
+		// Keep header titles on a single line (a fresh cell defaults to wrapping).
+		[newCell setLineBreakMode:NSLineBreakByTruncatingTail];
+		[newCell setWraps:NO];
 		[column setHeaderCell:newCell];
+
+		// Ensure the column is wide enough for its title, allowing for the
+		// 4pt inset on each side that SolidHeaderCell applies when drawing.
+		CGFloat titleWidth = ceil([newCell cellSize].width) + 8;
+		if( [column minWidth] < titleWidth )
+			[column setMinWidth:titleWidth];
+		if( [column width] < titleWidth )
+			[column setWidth:titleWidth];
 	}
 	[headerView setNeedsDisplay:YES];
-	
+
+	// Size the Date column to fit the widest date the current locale's short
+	// format can produce (two-digit month and day), so dates never truncate.
+	NSTableColumn *dateColumn = [tableView tableColumnWithIdentifier:@"date"];
+	if( dateColumn ){
+		NSDateComponents *comps = [[[NSDateComponents alloc] init] autorelease];
+		[comps setYear:2088];
+		[comps setMonth:12];
+		[comps setDay:28];
+		NSDate *widestDate = [[NSCalendar currentCalendar] dateFromComponents:comps];
+		NSTextFieldCell *cell = [[[dateColumn dataCell] copy] autorelease];
+		[cell setStringValue:formatDate(widestDate)];
+		CGFloat width = ceil([cell cellSize].width) + 8;
+		[dateColumn setMinWidth:MIN([dateColumn minWidth], width)];
+		[dateColumn setWidth:width];
+	}
+
+	// Let the last (Balance) column absorb any leftover width so there is no
+	// empty header segment at the right edge of the table, even on resize.
+	[tableView setColumnAutoresizingStyle:NSTableViewLastColumnOnlyAutoresizingStyle];
+	[tableView sizeLastColumnToFit];
+
 	// scroll to bottom of window
 	NSPoint newScrollOrigin;
     if ([[scrollview documentView] isFlipped]) {
